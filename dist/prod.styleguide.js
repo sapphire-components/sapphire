@@ -1,4 +1,4 @@
-/*! prod.styleguide.js || Version: 5.5.396 || Generated: Fri Dec 04 2026 11:09:14 GMT+0000 (Western European Standard Time) */
+/*! prod.styleguide.js || Version: 5.5.397 || Generated: Fri Dec 04 2026 12:24:10 GMT+0000 (Western European Standard Time) */
 /******/ (function() { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
