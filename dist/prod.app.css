@@ -1,4 +1,4 @@
-/*! prod.app.css || Version: 5.5.396 || Generated: Thu Nov 26 2026 14:37:24 GMT+0000 (Western European Standard Time) */
+/*! prod.app.css || Version: 5.5.396 || Generated: Fri Dec 04 2026 11:09:14 GMT+0000 (Western European Standard Time) */
 @charset "UTF-8";
 /* stylelint-disable CssSyntaxError */
 /* Font base: 14px */
@@ -25349,6 +25349,9 @@ div.SSD_ListLine > div.LineHeader div.List-ToggleButton > div .icon {
   border-radius: 9999px;
 }
 .ShiftTable {
+  /* Own stacking context: keeps the sticky header (z-index 4, set in shiftTable.js)
+     and sticky first column below LayoutBase-secondary dropdowns (More menu) */
+  isolation: isolate;
   margin-bottom: 8px;
   overflow-x: auto;
   position: relative;

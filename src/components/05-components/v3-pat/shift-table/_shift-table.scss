@@ -6,6 +6,9 @@
 
 .ShiftTable {
 	@include component-scroll-root;
+	/* Own stacking context: keeps the sticky header (z-index 4, set in shiftTable.js)
+	   and sticky first column below LayoutBase-secondary dropdowns (More menu) */
+	isolation: isolate;
 	margin-bottom: $sapphire-sizes--small;
 	overflow-x: auto;
 	position: relative;
