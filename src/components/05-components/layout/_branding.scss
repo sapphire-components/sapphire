@@ -1,0 +1,15 @@
+.brand-logo {
+	color: var(--logo-color, #00bfa5);
+	display: inline-flex;
+	height: var(--logo-height, auto);
+	width: var(--logo-width, auto);
+
+	svg {
+		height: 100%;
+		width: 100%;
+	}
+
+	svg path {
+		fill: currentColor;
+	}
+}
