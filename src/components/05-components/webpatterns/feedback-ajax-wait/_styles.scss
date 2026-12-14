@@ -20,32 +20,24 @@
 }
 
 .Feedback_AjaxWait .Loader {
-	-webkit-animation-duration: 1000ms;
-	-moz-animation-duration: 1000ms;
-	animation-duration: 1000ms;
-	-webkit-animation-iteration-count: infinite;
-	-moz-animation-iteration-count: infinite;
-	animation-iteration-count: infinite;
-
-	-webkit-animation-name: pulse;
-	-moz-animation-name: pulse;
-	animation-name: pulse;
-	-webkit-animation-timing-function: ease;
-	-moz-animation-timing-function: ease;
-	animation-timing-function: ease;
 	margin-bottom: 0;
 	vertical-align: bottom;
 	width: 55px;
 }
 
+// Brand-agnostic spinner: a ring drawn in CSS (no icon font / logo glyph),
+// so the loader works in white-label contexts.
 .Feedback_AjaxWait .Loader:before {
-	color: #fff;
-	content: '\e655';
-	display: inline-block;
-	font-family: 'Sapphire-Icon-Font';
-	font-size: 45px;
-	line-height: 1.2;
-	line-height: 50px;
+	animation: feedback-ajax-wait-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+	border: 3px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	border-top-color: $regular-white;
+	box-sizing: border-box;
+	content: '';
+	display: block;
+	height: 32px;
+	margin: 9px auto;
+	width: 32px;
 }
 
 .LayoutBlank.SidebarIframe.phone ~ .Feedback_AjaxWait {
@@ -58,9 +50,10 @@
 }
 
 .LayoutBlank.SidebarIframe.phone ~ .Feedback_AjaxWait .Loader:before {
-	font-size: 15px;
-	line-height: 20px;
-	margin-left: -10px;
+	border-width: 2px;
+	height: 14px;
+	margin: 3px 0 3px -2px;
+	width: 14px;
 }
 
 .FA .Feedback_AjaxWait,
@@ -72,5 +65,15 @@
 body.ResizeParentIframe {
 	.Feedback_AjaxWait {
 		display: none !important;
+	}
+}
+
+@keyframes feedback-ajax-wait-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
 	}
 }

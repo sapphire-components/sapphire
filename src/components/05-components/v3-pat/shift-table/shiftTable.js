@@ -79,6 +79,10 @@ SapphireWidgets.ShiftTable = (widgetId, topLimit) => {
 		function calculateHourWidth() {
 			const shiftTableEl = document.getElementById(widgetId);
 
+			if (!shiftTableEl) {
+				return;
+			}
+
 			const headerWidth = shiftTableEl.querySelector('.ShiftTable__HeaderLabels').getBoundingClientRect().width;
 			const numberOfHours = Array.from(shiftTableEl.querySelectorAll('.ShiftTable__HeaderLabels .ShiftTableCell')).length;
 			const hourWidth = headerWidth / numberOfHours;
