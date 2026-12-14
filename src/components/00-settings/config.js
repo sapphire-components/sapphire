@@ -8,5 +8,8 @@ style.textContent = `
 .Page .Dropdown {
 	background-image: url(${window.location.origin}/Sapphire_Resources/img/upDownArrows.png)!important;
 }
+.isPharma	.Page .Dropdown {
+	background-image: none!important;
+}
 `;
 document.head.appendChild(style);
