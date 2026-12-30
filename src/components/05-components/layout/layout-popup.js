@@ -9,15 +9,20 @@
 	var layoutPopupResizeTimer;
 
 	var $popup = $('.LayoutPopup');
-	var $osPopup = window.parent.$('.os-internal-Popup.os-internal-ui-dialog');
-	var $osPopupContent = window.parent.$('.os-internal-ui-dialog-content.os-internal-ui-widget-content');
-	var $overlay = window.parent.$('.os-internal-ui-widget-overlay');
+	var $osPopup;
+	var $osPopupContent;
+	var $overlay;
 	var popupSize;
 	var paddingBody;
 
 	const BODY_PADDING_TOP_BOTTOM = 32;
 
 	const create = function (config) {
+		// Looked up here, not at load time: the parent may be a Reactive app without a global jQuery
+		$osPopup = window.parent.$('.os-internal-Popup.os-internal-ui-dialog');
+		$osPopupContent = window.parent.$('.os-internal-ui-dialog-content.os-internal-ui-widget-content');
+		$overlay = window.parent.$('.os-internal-ui-widget-overlay');
+
 		SapphireWidgets.LayoutPopup.config = config;
 		popupSize = SapphireWidgets.LayoutPopup.config.PopupSize;
 		paddingBody = config.noContentPadding ? 0 : BODY_PADDING_TOP_BOTTOM;
