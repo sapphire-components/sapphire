@@ -1,4 +1,4 @@
-/*! prod.app.css || Version: 5.5.400 || Generated: Mon Dec 14 2026 18:11:23 GMT+0000 (Western European Standard Time) */
+/*! prod.app.css || Version: 5.5.401 || Generated: Wed Dec 30 2026 09:06:45 GMT+0000 (Western European Standard Time) */
 @charset "UTF-8";
 /* stylelint-disable CssSyntaxError */
 /* Font base: 14px */
@@ -30034,94 +30034,6 @@ div.WizardParent > div div.WizardStep::after, div.WizardParent > div div.WizardS
   display: flex;
 }
 
-a:has(> .button-pending) {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.button-pending {
-  align-items: center;
-  background-color: #00bfa5;
-  border-radius: 100px;
-  color: #fff;
-  cursor: pointer;
-  display: inline-flex;
-  height: 2.572em;
-  line-height: 1;
-  padding: 0 16px;
-  position: relative;
-  vertical-align: middle;
-  width: -moz-max-content;
-  width: max-content;
-}
-.button-pending-link {
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-}
-.button-pending-link a {
-  display: block;
-  height: 100%;
-  width: 100%;
-}
-.button-pending-icon {
-  height: 2.572em;
-  position: relative;
-  width: calc(2.572em - 8px);
-}
-.button-pending-icon .idle,
-.button-pending-icon .done {
-  display: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.button-pending-icon .pending {
-  animation: pulse-black 1s infinite;
-  background: rgba(59, 59, 59, 0.3);
-  border-radius: 50%;
-  box-shadow: 0 0 0 0 rgb(0, 0, 0);
-  display: none;
-  height: 16px;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%) scale(1);
-  width: 16px;
-}
-.button-pending-label {
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
-}
-
-.button-pending[data-state=idle] .button-pending-icon span.idle {
-  display: block;
-}
-
-.button-pending[data-state=pending] .button-pending-icon span.pending {
-  display: block;
-}
-
-.button-pending[data-state=done] .button-pending-icon span.done {
-  display: block;
-}
-
-@keyframes pulse-black {
-  0% {
-    box-shadow: 0 0 0 0 rgba(59, 59, 59, 0.4);
-    transform: translateY(-50%) scale(0.95);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-    transform: translateY(-50%) scale(1);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-    transform: translateY(-50%) scale(0.95);
-  }
-}
 .tippytooltip {
   display: inline-flex;
 }

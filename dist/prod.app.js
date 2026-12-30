@@ -1,4 +1,4 @@
-/*! prod.app.js || Version: 5.5.400 || Generated: Mon Dec 14 2026 18:11:23 GMT+0000 (Western European Standard Time) */
+/*! prod.app.js || Version: 5.5.401 || Generated: Wed Dec 30 2026 09:06:45 GMT+0000 (Western European Standard Time) */
 /******/ (function() { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
@@ -426,15 +426,20 @@ $(function () {
 	var layoutPopupResizeTimer;
 
 	var $popup = $('.LayoutPopup');
-	var $osPopup = window.parent.$('.os-internal-Popup.os-internal-ui-dialog');
-	var $osPopupContent = window.parent.$('.os-internal-ui-dialog-content.os-internal-ui-widget-content');
-	var $overlay = window.parent.$('.os-internal-ui-widget-overlay');
+	var $osPopup;
+	var $osPopupContent;
+	var $overlay;
 	var popupSize;
 	var paddingBody;
 
 	const BODY_PADDING_TOP_BOTTOM = 32;
 
 	const create = function (config) {
+		// Looked up here, not at load time: the parent may be a Reactive app without a global jQuery
+		$osPopup = window.parent.$('.os-internal-Popup.os-internal-ui-dialog');
+		$osPopupContent = window.parent.$('.os-internal-ui-dialog-content.os-internal-ui-widget-content');
+		$overlay = window.parent.$('.os-internal-ui-widget-overlay');
+
 		SapphireWidgets.LayoutPopup.config = config;
 		popupSize = SapphireWidgets.LayoutPopup.config.PopupSize;
 		paddingBody = config.noContentPadding ? 0 : BODY_PADDING_TOP_BOTTOM;
@@ -1022,77 +1027,6 @@ $(window).on('pagehide', function () {
 		create: create,
 	};
 })(jQuery, window, document, SapphireWidgets);
-
-
-/***/ }),
-
-/***/ "./src/components/05-components/v3-pat-2026/button-pending/script.js":
-/***/ (function() {
-
-class ButtonPending {
-	bindedClick = this.click.bind(this);
-	timeout = null;
-	initOptions = null;
-
-	constructor(initOptions) {
-		console.log(initOptions);
-		this.state = 'idle';
-		this.duration = initOptions.duration;
-		this.initOptions = initOptions;
-
-		this.widgetEl = document.getElementById(initOptions.runtimeId);
-
-		this.widgetIconEl = this.widgetEl.querySelector('.button-pending-icon');
-		this.widgetLinkEl = this.widgetEl.querySelector('.button-pending-link');
-		this.widgetLabelEl = this.widgetEl.querySelector('.button-pending-label');
-
-		let iconIdle = document.createElement('span');
-		iconIdle.classList.add('idle', 'icon', 'icon-1x', 'icon-play');
-		this.widgetIconEl.appendChild(iconIdle);
-
-		let iconPending = document.createElement('span');
-		iconPending.classList.add('pending');
-		this.widgetIconEl.appendChild(iconPending);
-
-		let iconDone = document.createElement('span');
-		iconDone.classList.add('done', 'icon', 'icon-1x', 'icon-success');
-		this.widgetIconEl.appendChild(iconDone);
-
-		this.widgetLinkEl.querySelector('a').textContent = '';
-
-		this.widgetLinkEl.addEventListener('click', this.bindedClick);
-
-		this.widgetEl._instance = this;
-		this.render();
-	}
-
-	click() {
-		if (this.timeout) {
-			clearTimeout(this.timeout);
-			this.timeout = null;
-		}
-
-		this.state = 'pending';
-		this.render();
-
-		this.timeout = setTimeout(() => {
-			this.state = 'done';
-			this.render();
-		}, this.duration * 1000);
-	}
-
-	setState(state_in) {
-		this.state = state_in;
-		this.render();
-	}
-
-	render() {
-		this.widgetEl.dataset.state = this.state;
-		this.widgetLabelEl.textContent = this.initOptions[this.state];
-	}
-}
-
-window.top.SapphireWidgets.ButtonPending = ButtonPending;
 
 
 /***/ }),
@@ -11811,7 +11745,6 @@ var map = {
 	"./05-components/layout/layout-spam-guard.js": "./src/components/05-components/layout/layout-spam-guard.js",
 	"./05-components/layout/subLayoutLeft.js": "./src/components/05-components/layout/subLayoutLeft.js",
 	"./05-components/v3-pat-2026/badge-box/scripts.js": "./src/components/05-components/v3-pat-2026/badge-box/scripts.js",
-	"./05-components/v3-pat-2026/button-pending/script.js": "./src/components/05-components/v3-pat-2026/button-pending/script.js",
 	"./05-components/v3-pat-2026/hourpicker2/script.js": "./src/components/05-components/v3-pat-2026/hourpicker2/script.js",
 	"./05-components/v3-pat-2026/tippytooltip/scripts.js": "./src/components/05-components/v3-pat-2026/tippytooltip/scripts.js",
 	"./05-components/v3-pat-2026/window-navigate/script.js": "./src/components/05-components/v3-pat-2026/window-navigate/script.js",
@@ -11920,7 +11853,7 @@ webpackContext.id = "./src/components sync recursive \\.js$";
 /***/ (function(module) {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"sapphire","version":"5.5.400","description":"Styles and scripts for Sapphire HMS design system.","keywords":["design system","sapphire","hms","style guide","patterns","css","javascript"],"homepage":"https://dev.nordicplatforms.com/StyleGuideV2_UI/Instructions.aspx","repository":{"type":"git","url":"https://github.com/sapphire-components/sapphire"},"author":{"name":"António Carvalho","email":"antonio.carvalho@outsystems.com","url":"https://www.linkedin.com/in/carvalhoantonio/"},"scripts":{"dev":"set NODE_ENV=development && webpack-dev-server --config webpack.dev.js","prod":"set NODE_ENV=production && webpack --config webpack.prod.js","new:build":"npm run prod && git add . && git commit -m \\"New Release\\" --allow-empty && git push origin main","release:patch":"release-it patch --ci","release:minor":"release-it minor --git.requireBranch=main && npm run new:build","release:major":"release-it major --git.requireBranch=main && npm run new:build"},"license":"ISC","devDependencies":{"autoprefixer":"^10.4.23","clean-webpack-plugin":"^4.0.0","css-loader":"^7.1.2","dotenv-cli":"^11.0.0","eslint":"^9.39.2","eslint-config-prettier":"^10.1.8","eslint-plugin-prettier":"^5.5.5","mini-css-extract-plugin":"^2.10.0","postcss-loader":"^8.2.0","prettier":"^3.8.1","prettier-stylelint":"^0.4.2","release-it":"^19.2.4","sass":"^1.97.3","sass-loader":"^16.0.6","style-loader":"^4.0.0","stylelint":"^17.0.0","stylelint-config-standard-scss":"^17.0.0","stylelint-order":"^7.0.1","terser-webpack-plugin":"^5.3.16","webpack":"^5.104.1","webpack-cli":"^6.0.1","webpack-dev-middleware":"^7.4.5","webpack-dev-server":"^5.2.3","webpack-hot-middleware":"^2.26.1","webpack-merge":"^6.0.1"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"sapphire","version":"5.5.401","description":"Styles and scripts for Sapphire HMS design system.","keywords":["design system","sapphire","hms","style guide","patterns","css","javascript"],"homepage":"https://dev.nordicplatforms.com/StyleGuideV2_UI/Instructions.aspx","repository":{"type":"git","url":"https://github.com/sapphire-components/sapphire"},"author":{"name":"António Carvalho","email":"antonio.carvalho@outsystems.com","url":"https://www.linkedin.com/in/carvalhoantonio/"},"scripts":{"dev":"set NODE_ENV=development && webpack-dev-server --config webpack.dev.js","prod":"set NODE_ENV=production && webpack --config webpack.prod.js","new:build":"npm run prod && git add . && git commit -m \\"New Release\\" --allow-empty && git push origin main","release:patch":"release-it patch --ci","release:minor":"release-it minor --git.requireBranch=main && npm run new:build","release:major":"release-it major --git.requireBranch=main && npm run new:build"},"license":"ISC","devDependencies":{"autoprefixer":"^10.4.23","clean-webpack-plugin":"^4.0.0","css-loader":"^7.1.2","dotenv-cli":"^11.0.0","eslint":"^9.39.2","eslint-config-prettier":"^10.1.8","eslint-plugin-prettier":"^5.5.5","mini-css-extract-plugin":"^2.10.0","postcss-loader":"^8.2.0","prettier":"^3.8.1","prettier-stylelint":"^0.4.2","release-it":"^19.2.4","sass":"^1.97.3","sass-loader":"^16.0.6","style-loader":"^4.0.0","stylelint":"^17.0.0","stylelint-config-standard-scss":"^17.0.0","stylelint-order":"^7.0.1","terser-webpack-plugin":"^5.3.16","webpack":"^5.104.1","webpack-cli":"^6.0.1","webpack-dev-middleware":"^7.4.5","webpack-dev-server":"^5.2.3","webpack-hot-middleware":"^2.26.1","webpack-merge":"^6.0.1"}}');
 
 /***/ })
 
